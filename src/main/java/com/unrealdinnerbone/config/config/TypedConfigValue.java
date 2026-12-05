@@ -13,14 +13,22 @@ public class TypedConfigValue<T> extends ConfigValue<T> {
 
     private final Type type;
 
-    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Type type) {
-        super(provider, id, defaultValue);
+    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Type type, String comment) {
+        super(provider, id, defaultValue, comment);
         this.type = type;
     }
 
-    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Class<T> type) {
-        super(provider, id, defaultValue);
+    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Class<T> type, String comment) {
+        super(provider, id, defaultValue, comment);
         this.type = TypeToken.get(type).getType();
+    }
+
+    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Type type) {
+        this(provider, id, defaultValue, type, null);
+    }
+
+    public TypedConfigValue(Provider provider, String id, @Nullable T defaultValue, Class<T> type) {
+        this(provider, id, defaultValue, type, null);
     }
 
     @Override

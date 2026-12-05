@@ -17,7 +17,11 @@ public class ConfigCategory extends ConfigValue<List<ConfigValue<?>>> {
     private final ConfigCreator creator;
 
     public ConfigCategory(Provider provider, String id) {
-        super(provider, id, new ArrayList<>());
+        this(provider, id, null);
+    }
+
+    public ConfigCategory(Provider provider, String id, String comment) {
+        super(provider, id, new ArrayList<>(), comment);
         this.creator = new ConfigCreator(this);
     }
 

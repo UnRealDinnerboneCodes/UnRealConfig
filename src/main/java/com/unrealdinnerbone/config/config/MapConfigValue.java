@@ -11,8 +11,12 @@ import java.util.Map;
 
 public class MapConfigValue<K, V> extends TypedConfigValue<Map<K, V>> {
 
+    public MapConfigValue(Provider provider, String id, @Nullable Map<K, V> defaultValue, Class<K> kClass, Class<V> vClass, String comment) {
+        super(provider, id, defaultValue, TypeToken.getParameterized(Map.class, kClass, vClass).getType(), comment);
+    }
+
     public MapConfigValue(Provider provider, String id, @Nullable Map<K, V> defaultValue, Class<K> kClass, Class<V> vClass) {
-        super(provider, id, defaultValue, TypeToken.getParameterized(Map.class, kClass, vClass).getType());
+        this(provider, id, defaultValue, kClass, vClass, null);
     }
 
     @Override

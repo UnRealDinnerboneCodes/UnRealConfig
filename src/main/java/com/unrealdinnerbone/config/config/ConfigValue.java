@@ -26,14 +26,19 @@ public abstract class ConfigValue<T> {
     private final List<Consumer<ConfigValue<T>>> changeEvents;
     private final Provider provider;
 
-    @Nullable
-    private T value;
+    private @Nullable T value;
+    private @Nullable String comment;
 
-    public ConfigValue(Provider provider, String id, @Nullable T initialValue) {
+    public ConfigValue(Provider provider, String id, @Nullable T initialValue, String comment) {
         this.provider = provider;
         this.id = id;
         this.value = initialValue;
         this.changeEvents = new ArrayList<>();
+        this.comment = comment;
+    }
+
+    public ConfigValue(Provider provider, String id, @Nullable T initialValue) {
+        this(provider, id, initialValue, null);
     }
 
     public String getId() {
@@ -103,6 +108,19 @@ public abstract class ConfigValue<T> {
         } catch (ConfigException e) {
             throw new ConfigRuntimeException("Failed to save config value: " + id, e);
         }
+    }
+
+    public @Nullable String getComment() {
+        return comment;
+    }
+
+    public void setComment(@Nullable String comment) {
+        this.comment = comment;
+    }
+
+    public ConfigValue<T> withComment(@Nullable String comment) {
+        this.comment = comment;
+        return this;
     }
 
     @ApiStatus.Internal

@@ -12,8 +12,12 @@ import java.util.List;
 
 public class ListConfigValue<T> extends TypedConfigValue<List<T>> {
 
+    public ListConfigValue(Provider provider, String id, @Nullable List<T> defaultValue, Class<T> clazz, String comment) {
+        super(provider, id, defaultValue, TypeToken.getParameterized(List.class, clazz).getType(), comment);
+    }
+
     public ListConfigValue(Provider provider, String id, @Nullable List<T> defaultValue, Class<T> clazz) {
-        super(provider, id, defaultValue, TypeToken.getParameterized(List.class, clazz).getType());
+        this(provider, id, defaultValue, clazz, null);
     }
 
     @Override

@@ -2,6 +2,8 @@ package com.unrealdinnerbone.test;
 
 
 import com.unrealdinnerbone.config.api.exception.ConfigException;
+import com.unrealdinnerbone.config.api.ConfigCreator;
+import com.unrealdinnerbone.config.config.ConfigCategory;
 import com.unrealdinnerbone.config.config.ConfigValue;
 import com.unrealdinnerbone.config.config.TypedConfigValue;
 import com.unrealdinnerbone.config.impl.provider.ArgsProvider;
@@ -17,6 +19,18 @@ import java.util.List;
 import java.util.Map;
 
 public class ConfigTest {
+    @Test
+    public void testCreateMethodsPassComments() {
+        ArgsProvider provider = new ArgsProvider(new String[]{});
+        ConfigCreator creator = new ConfigCategory(provider, "root").getCreator();
+
+        Assertions.assertEquals("string comment", creator.createString("string", "value", "string comment").getComment());
+        Assertions.assertEquals("boolean comment", creator.createBoolean("boolean", true, "boolean comment").getComment());
+        Assertions.assertEquals("list comment", creator.createList("list", String.class, "list comment").getComment());
+        Assertions.assertEquals("map comment", creator.createMap("map", Map.of(), String.class, "map comment").getComment());
+        Assertions.assertEquals("category comment", creator.createCategory("category", "category comment").getComment());
+    }
+
     @Test
     public void testConfig() {
         ArgsProvider argsProvider = new ArgsProvider(new String[]{"--test_boolean=true"});
